@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Magnetic Therapy | Matching Headings & Drag-and-Drop | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --b2-color: #2c9c6e;
+            --border-light: #e9edf2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h1 i { color: #2c7da0; }
+        .subtitle { font-size: 0.75rem; font-style: italic; color: #5b7a9a; margin-bottom: 0.8rem; }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            color: #1f5068;
+            text-decoration: none;
+        }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 1rem; }
+        p { font-size: 0.85rem; line-height: 1.6; color: #1e2f3c; margin-bottom: 1rem; text-align: justify; }
+        .para-with-drop { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+        .para-label { font-weight: 800; background: #eef2f9; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 30px; flex-shrink: 0; color: #1f3e48; }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            padding: 6px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            margin-bottom: 10px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid var(--b2-color); color: #1f5e3a; cursor: grab; }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: var(--b2-color); }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .headings-container, .endings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+            margin: 12px 0;
+        }
+        .heading-drag, .ending-drag {
+            background: white;
+            border: 2px solid var(--b2-color);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+        .ending-drag { border-color: #d45c8c; background: #fff5f7; }
+        .heading-drag:active, .ending-drag:active { cursor: grabbing; }
+        .dragging { opacity: 0.4; }
+        .sentence-stem {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 12px;
+            margin: 12px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .stem-text { font-weight: 600; font-size: 0.8rem; background: white; padding: 5px 12px; border-radius: 40px; }
+        .drop-slot-ending {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 40px;
+            min-width: 200px;
+            padding: 6px 14px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .drop-slot-ending.filled { background: #e6f4ea; border: 2px solid #2c9c6e; cursor: grab; }
+        .multi-choice-group { display: flex; flex-wrap: wrap; gap: 20px; margin: 12px 0; background: #f9fafc; padding: 12px; border-radius: 20px; }
+        .multi-choice-group label { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; }
+        .score-area {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2edf5;
+        }
+        #scoreDisplay { background: #2c9c6e; color: white; padding: 4px 14px; border-radius: 60px; font-weight: 700; }
+        .reset-quiz { background: #f0f4f9; border: 1px solid #d0dee9; padding: 5px 16px; border-radius: 60px; cursor: pointer; font-size: 0.75rem; }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+        }
+        .explanation-box.show { display: block; }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; }
+            body { overflow: auto; height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-magnet"></i> Magnetic therapy</h1>
+            <div class="subtitle">Exploring the history, claims, and science behind magnetic healing.</div>
+            <div class="brand-group">
+                <a href="#" class="brand-link"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+            </div>
+        </div>
+
+        <!-- Paragraphs A-F with drop slots for headings -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><div class="drop-slot-passage" data-para="A" id="drop-A"></div><p><strong>A.</strong> Magnetic therapy, which is a $5-billion market worldwide, is a form of alternative medicine which claims that magnetic fields have healing powers. Magnetic devices that are claimed to be therapeutic include magnetic bracelets, insoles, wrist and knee bands, back and neck braces, and even pillows and mattresses. Their annual sales are estimated at $300 million in the United States and more than a billion dollars globally. They have been advertised to cure a vast array of ills, particularly pain.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><div class="drop-slot-passage" data-para="B" id="drop-B"></div><p><strong>B.</strong> The therapy works on the principle of balancing electrical energy in the body by pulsating magnetic waves through different parts of the body. The electrical currents generated by magnets increase the blood flow and oxygen which helps to heal many of the ailments. The natural effects of the Earth’s magnetic field are considered to play an essential role in the health of humans and animals. It is generally accepted that our body draws some benefit from the Earth’s magnetic field. To restore the balance within our body allows us to function at our optimum level. For example, when the first astronauts returned to earth sick, NASA concluded that their illness resulted from the lack of a planetary magnetic field in outer space. To resolve the problem, NASA placed magnets in the astronauts’ space suits and space travel vehicles, and astronauts have returned to Earth healthy ever since.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><div class="drop-slot-passage" data-para="C" id="drop-C"></div><p><strong>C.</strong> Historically it is reported that magnets have been around for an extremely long time. The therapeutic power of magnets was known to physicians in ancient Greece, Egypt and China over 4000 years ago, who used naturally magnetic rock – lodestone – to treat a variety of physical and psychological ailments. Cleopatra the beautiful Egyptian queen was probably the first celebrity to use magnets. It is documented that in order to prevent from aging, she slept on a Lodestone to keep her skin youthful. Ancient Romans also used magnet therapy to treat eye disease.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><div class="drop-slot-passage" data-para="D" id="drop-D"></div><p><strong>D.</strong> The popularity of magnet therapy in the United States began to rise during the 1800s and soared in the post-Civil War era. Sears-Roebuck advertised magnetic jewelry in its catalog for the healing of virtually any ailment. An Austrian psychoanalyst by the name of Wilhelm Reich immigrated to the United States in 1939 and researched the effects of electromagnetism on humans. Today, Germany, Japan, Israel, Russia and at least 45 other countries consider magnetic therapy to be an official medical procedure for the treatment of numerous ailments, including various inflammatory and neurological problems.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><div class="drop-slot-passage" data-para="E" id="drop-E"></div><p><strong>E.</strong> For those who practice magnetic therapy, strongly believe that certain ailments can be treated if the patient is exposed to magnetic fields while at the same time there is a strong resentment from the medical establishment and critics claim that most magnets don’t have the strength to affect the various organs and tissues within the body and it is a product of Pseudoscience and is not based on proper research and analysis. There are few reported complications of magnetic therapy and the World Health Organization says a low level of magnetic energy is not harmful. Documented side effects are not life-threatening and include pain, nausea and dizziness that disappeared when the magnets were removed. If considering magnet therapy, as with any medical treatment, it is always advisable to consult one’s regular physician first. Magnet therapy is gaining popularity; however, scientific evidence to support the success of this therapy is lacking. More scientifically sound studies are needed in order to fully understand the effects that magnets can have on the body and the possible benefits or dangers that could result from their use.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><div class="drop-slot-passage" data-para="F" id="drop-F"></div><p><strong>F.</strong> Researchers at Baylor University Medical Center recently conducted a double-blind study on the use of concentric-circle magnets to relieve chronic pain in 50 post-polio patients. A static magnetic device or a placebo device was applied to the patient’s skin for 45 minutes. The patients were asked to rate how much pain they experienced when a “trigger point was touched.” The researchers reported that the 29 patients exposed to the magnetic device achieved lower pain scores than did the 21 who were exposed to the placebo device. However, this study had significant flaws in their design. Although the groups were said to be selected randomly, the ratio of women to men in the experimental group was twice that of the control group; the age of the placebo group was four years higher than that of the control group; there were just one brief exposure and no systematic follow-up of patients.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><p><strong>G.</strong> Magnet therapy is gaining popularity; however, scientific evidence to support the success of this therapy is lacking. More scientifically sound studies are needed in order to fully understand the effects that magnets can have on the body and the possible benefits or dangers that could result from their use.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 11</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // HEADINGS (i-ix)
+    const headingList = [
+        { numeral: "i", text: "i Earth itself as the biggest magnet" },
+        { numeral: "ii", text: "ii The commercial magnetic products" },
+        { numeral: "iii", text: "iii Utilize the power from the natural magnetic field" },
+        { numeral: "iv", text: "iv Early application of the magnet" },
+        { numeral: "v", text: "v Brief introduction of how the magnetic therapy works" },
+        { numeral: "vi", text: "vi Pain-reducing effect" },
+        { numeral: "vii", text: "vii Arguments for and against the therapy" },
+        { numeral: "viii", text: "viii An experiment on post-polio patients" },
+        { numeral: "ix", text: "ix Conditions of magnet use today" }
+    ];
+    const correctHeadings = { A: "ii", B: "iii", C: "iv", D: "ix", E: "vii", F: "viii" };
+    // Sentence endings (drag & drop)
+    const endingOptions = [
+        { id: "A", text: "A has no negative side effect." },
+        { id: "B", text: "B resulted from physical ailment." },
+        { id: "C", text: "C should have more sophisticated studies" },
+        { id: "D", text: "D is exposed to the placebo device." },
+        { id: "E", text: "E must select the subjects randomly." },
+        { id: "F", text: "F came from the absence of a magnetic field." }
+    ];
+    const correctEndings = { 11: "F", 12: "A", 13: "C" };
+    const correctQ7 = ["C", "D"];   // improve eyesight, keep younger appearance
+    const correctQ8 = ["B", "E"];   // no further evidence, gender ratio not in proportion
+
+    let userHeadings = { A: "", B: "", C: "", D: "", E: "", F: "" };
+    let userQ7 = [];
+    let userQ8 = [];
+    let userEndings = { 11: "", 12: "", 13: "" };
+    let submitted = false;
+    let dragData = null; // for drag-drop
+
+    function getHeadingText(num) { const f = headingList.find(h => h.numeral === num); return f ? f.text : num; }
+    function getEndingText(id) { const f = endingOptions.find(e => e.id === id); return f ? f.text : id; }
+
+    // --- Heading Drag & Drop ---
+    function addHeadingCard(numeral, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        if (container.querySelector(`.heading-drag[data-num="${numeral}"]`)) return;
+        const data = headingList.find(h => h.numeral === numeral);
+        if (!data) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-type', 'heading');
+        card.setAttribute('data-num', numeral);
+        card.textContent = data.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const used = Object.values(userHeadings).filter(v => v !== "");
+        headingList.forEach(h => { if (!used.includes(h.numeral)) addHeadingCard(h.numeral, 'drag-headings-container'); });
+    }
+
+    function updateHeadingSlots() {
+        for (let p of ['A','B','C','D','E','F']) {
+            const slot = document.getElementById(`drop-${p}`);
+            if (slot) {
+                if (userHeadings[p]) {
+                    slot.innerHTML = getHeadingText(userHeadings[p]);
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                    slot.setAttribute('data-filled-num', userHeadings[p]);
+                } else {
+                    slot.innerHTML = `<strong>${p}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                    slot.removeAttribute('data-filled-num');
+                }
+            }
+        }
+    }
+
+    // --- Sentence Endings Drag & Drop ---
+    function addEndingCard(optionId, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        if (container.querySelector(`.ending-drag[data-opt="${optionId}"]`)) return;
+        const opt = endingOptions.find(o => o.id === optionId);
+        if (!opt) return;
+        const card = document.createElement('div');
+        card.className = 'ending-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-type', 'ending');
+        card.setAttribute('data-opt', optionId);
+        card.textContent = opt.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+
+    function rebuildEndingsContainer() {
+        const container = document.getElementById('drag-endings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const usedEndings = Object.values(userEndings).filter(v => v !== "");
+        endingOptions.forEach(opt => { if (!usedEndings.includes(opt.id)) addEndingCard(opt.id, 'drag-endings-container'); });
+    }
+
+    function updateEndingSlots() {
+        for (let i=11; i<=13; i++) {
+            const slot = document.getElementById(`drop-end-${i}`);
+            if (slot) {
+                if (userEndings[i]) {
+                    slot.innerHTML = getEndingText(userEndings[i]);
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                    slot.setAttribute('data-filled-opt', userEndings[i]);
+                } else {
+                    slot.innerHTML = `<i class="fas fa-arrow-right"></i> Drop here`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                    slot.removeAttribute('data-filled-opt');
+                }
+            }
+        }
+    }
+
+    // Common drag handlers
+    function onDragStart(e) {
+        const target = e.target.closest('[draggable="true"]');
+        if (!target) return;
+        const type = target.getAttribute('data-type');
+        if (type === 'heading') {
+            dragData = { type: 'heading', value: target.getAttribute('data-num') };
+            e.dataTransfer.setData("text/plain", dragData.value);
+        } else if (type === 'ending') {
+            dragData = { type: 'ending', value: target.getAttribute('data-opt') };
+            e.dataTransfer.setData("text/plain", dragData.value);
+        } else if (target.classList.contains('drop-slot-passage') && target.classList.contains('filled')) {
+            const para = target.getAttribute('data-para');
+            const oldVal = userHeadings[para];
+            if (oldVal) {
+                dragData = { type: 'heading', value: oldVal, fromPara: para };
+                e.dataTransfer.setData("text/plain", oldVal);
+            }
+        } else if (target.classList.contains('drop-slot-ending') && target.classList.contains('filled')) {
+            const qNum = parseInt(target.getAttribute('data-q'));
+            const oldVal = userEndings[qNum];
+            if (oldVal) {
+                dragData = { type: 'ending', value: oldVal, fromQuestion: qNum };
+                e.dataTransfer.setData("text/plain", oldVal);
+            }
+        }
+        target.classList.add('dragging');
+    }
+    function onDragEnd(e) { document.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging')); dragData = null; }
+    function onDragOver(e) { e.preventDefault(); const slot = e.target.closest('.drop-slot-passage, .drop-slot-ending'); if(slot) slot.classList.add('drag-over'); }
+    function onDragLeave(e) { const slot = e.target.closest('.drop-slot-passage, .drop-slot-ending'); if(slot) slot.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const slotHeading = e.target.closest('.drop-slot-passage');
+        const slotEnding = e.target.closest('.drop-slot-ending');
+        if (!slotHeading && !slotEnding) return;
+        if (slotHeading) slotHeading.classList.remove('drag-over');
+        if (slotEnding) slotEnding.classList.remove('drag-over');
+        if (!dragData) return;
+        const val = dragData.value;
+        if (slotHeading && dragData.type === 'heading') {
+            const para = slotHeading.getAttribute('data-para');
+            if (!para || !['A','B','C','D','E','F'].includes(para)) return;
+            const oldVal = userHeadings[para];
+            if (oldVal === val) return;
+            if (oldVal && oldVal !== "") addHeadingCard(oldVal, 'drag-headings-container');
+            userHeadings[para] = val;
+            // remove from container if present
+            const existingCard = document.querySelector(`.heading-drag[data-num="${val}"]`);
+            if (existingCard && existingCard.parentNode) existingCard.remove();
+            updateHeadingSlots();
+            rebuildHeadingsContainer();
+            for (let p of ['A','B','C','D','E','F']) if (p !== para && userHeadings[p] === val) { userHeadings[p] = ""; updateHeadingSlots(); }
+            rebuildHeadingsContainer();
+        }
+        else if (slotEnding && dragData.type === 'ending') {
+            const qNum = parseInt(slotEnding.getAttribute('data-q'));
+            if (![11,12,13].includes(qNum)) return;
+            const oldVal = userEndings[qNum];
+            if (oldVal === val) return;
+            if (oldVal && oldVal !== "") addEndingCard(oldVal, 'drag-endings-container');
+            userEndings[qNum] = val;
+            const existingCard = document.querySelector(`.ending-drag[data-opt="${val}"]`);
+            if (existingCard && existingCard.parentNode) existingCard.remove();
+            updateEndingSlots();
+            rebuildEndingsContainer();
+            for (let q of [11,12,13]) if (q !== qNum && userEndings[q] === val) { userEndings[q] = ""; updateEndingSlots(); }
+            rebuildEndingsContainer();
+        }
+        dragData = null;
+    }
+
+    // Render full quiz
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 1–6 (Matching Headings A-F)</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        const q7Html = `<div class="quiz-card"><div class="section-title">🔍 Questions 7-8 (Lodestone benefits in ancient times)</div><div><strong>7-8.</strong> Which TWO of the lodestone benefits in ancient times are mentioned by the writer?</div><div class="multi-choice-group" id="q7-group">${['A','B','C','D','E'].map(l => `<label><input type="checkbox" value="${l}" ${submitted ? 'disabled' : ''} ${userQ7.includes(l) ? 'checked' : ''}> ${l === 'A' ? 'make a facial mask' : l === 'B' ? 'diminish the energy' : l === 'C' ? 'improve eyesight' : l === 'D' ? 'keep a younger appearance' : 'remove dizziness'}</label>`).join('')}</div><div id="exp-78" class="explanation-box"></div></div>`;
+        const q8Html = `<div class="quiz-card"><div class="section-title">⚠️ Questions 9-10 (Weaknesses of Baylor research)</div><div><strong>9-10.</strong> Which TWO weaknesses of the Baylor research does the writer present?</div><div class="multi-choice-group" id="q8-group">${['A','B','C','D','E'].map(l => `<label><input type="checkbox" value="${l}" ${submitted ? 'disabled' : ''} ${userQ8.includes(l) ? 'checked' : ''}> ${l === 'A' ? 'number of subjects not enough' : l === 'B' ? 'no further evidence to support' : l === 'C' ? 'patients at same age' : l === 'D' ? 'device did not work properly' : 'gender ratio not in proportion'}</label>`).join('')}</div><div id="exp-910" class="explanation-box"></div></div>`;
+        const endingsHtml = `<div class="quiz-card"><div class="section-title">✍️ Questions 11–13 (Sentence endings - drag and drop)</div><div class="endings-container" id="drag-endings-container"></div><div><div class="sentence-stem"><span class="stem-text">11. The first NASA astronauts’ sickness</span> <div class="drop-slot-ending" data-q="11" id="drop-end-11"></div></div><div class="sentence-stem"><span class="stem-text">12. According to the WHO, under physician's instruction, a small amount of magnetic energy</span> <div class="drop-slot-ending" data-q="12" id="drop-end-12"></div></div><div class="sentence-stem"><span class="stem-text">13. The author holds that in order to fully understand the magnetic effects, we</span> <div class="drop-slot-ending" data-q="13" id="drop-end-13"></div></div></div><div id="exp-endings" class="explanation-box"></div></div>`;
+        container.innerHTML = headingsHtml + q7Html + q8Html + endingsHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        rebuildHeadingsContainer();
+        updateHeadingSlots();
+        rebuildEndingsContainer();
+        updateEndingSlots();
+        
+        // attach events to all drop targets
+        document.querySelectorAll('.drop-slot-passage, .drop-slot-ending').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+        });
+        
+        if (!submitted) {
+            const q7Checks = document.querySelectorAll('#q7-group input');
+            q7Checks.forEach(cb => cb.addEventListener('change', () => {
+                userQ7 = Array.from(q7Checks).filter(c => c.checked).map(c => c.value);
+                if (userQ7.length > 2) { cb.checked = false; userQ7 = Array.from(q7Checks).filter(c => c.checked).map(c => c.value); }
+            }));
+            const q8Checks = document.querySelectorAll('#q8-group input');
+            q8Checks.forEach(cb => cb.addEventListener('change', () => {
+                userQ8 = Array.from(q8Checks).filter(c => c.checked).map(c => c.value);
+                if (userQ8.length > 2) { cb.checked = false; userQ8 = Array.from(q8Checks).filter(c => c.checked).map(c => c.value); }
+            }));
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else { evaluateQuiz(); }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let total = 0;
+        for (let p of ['A','B','C','D','E','F']) if (userHeadings[p] === correctHeadings[p]) total++;
+        const q7ok = (userQ7.length === 2 && userQ7.includes('C') && userQ7.includes('D'));
+        if (q7ok) total++;
+        const q8ok = (userQ8.length === 2 && userQ8.includes('B') && userQ8.includes('E'));
+        if (q8ok) total++;
+        for (let i=11;i<=13;i++) if (userEndings[i] === correctEndings[i]) total++;
+        document.getElementById('scoreDisplay').innerText = `${total} / 11`;
+        
+        // Heading explanations
+        for (let p of ['A','B','C','D','E','F']) {
+            let expDiv = document.getElementById(`exp-head-${p}`);
+            if (!expDiv && document.getElementById(`drop-${p}`)) {
+                expDiv = document.createElement('div'); expDiv.id = `exp-head-${p}`; expDiv.className = 'explanation-box';
+                document.getElementById(`drop-${p}`).parentElement.appendChild(expDiv);
+            }
+            if (expDiv) {
+                const isCor = (userHeadings[p] === correctHeadings[p]);
+                expDiv.innerHTML = `<strong>${isCor ? '✅' : '❌'}</strong> Your: ${userHeadings[p] ? getHeadingText(userHeadings[p]) : '(none)'}<br>Correct: ${getHeadingText(correctHeadings[p])}<br>${getHeadExp(p)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        const exp78 = document.getElementById('exp-78');
+        if (exp78) exp78.innerHTML = `<strong>Q7-8:</strong> ${q7ok ? '✓ Correct' : '✗ Incorrect'}<br>Your: ${userQ7.join(',') || 'none'} | Correct: C (improve eyesight) and D (keep younger appearance)<br>Paragraph C: treat eye disease + Cleopatra youthful skin.`, exp78.classList.add('show');
+        const exp910 = document.getElementById('exp-910');
+        if (exp910) exp910.innerHTML = `<strong>Q9-10:</strong> ${q8ok ? '✓ Correct' : '✗ Incorrect'}<br>Your: ${userQ8.join(',') || 'none'} | Correct: B (no further evidence/support) and E (gender ratio not proportional)<br>Paragraph F: no systematic follow-up & gender imbalance.`, exp910.classList.add('show');
+        
+        let endHtml = "";
+        for (let i=11;i<=13;i++) {
+            const ok = (userEndings[i] === correctEndings[i]);
+            endHtml += `<p><strong>${i}.</strong> Your: ${userEndings[i] ? getEndingText(userEndings[i]) : 'none'} → ${ok ? '✓' : '✗'} Correct: ${getEndingText(correctEndings[i])}<br>${getEndExp(i)}</p>`;
+        }
+        const expEnd = document.getElementById('exp-endings');
+        if (expEnd) expEnd.innerHTML = `<strong>Sentence endings results</strong>${endHtml}`, expEnd.classList.add('show');
+        
+        document.querySelectorAll('input, .heading-drag, .ending-drag, .drop-slot-passage, .drop-slot-ending').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('[draggable="true"]').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+    function getHeadExp(p) { const map={A:"Paragraph A: commercial products → ii",B:"Earth's magnetic field & NASA → iii",C:"Ancient use, Cleopatra → iv",D:"Official recognition in many countries → ix",E:"Arguments for & against → vii",F:"Baylor post-polio experiment → viii"}; return map[p]; }
+    function getEndExp(i) { if(i===11) return "NASA sickness due to lack of magnetic field → F"; if(i===12) return "WHO: low level not harmful → A"; return "Author calls for more sound studies → C"; }
+    
+    function resetAll() {
+        userHeadings = { A:"",B:"",C:"",D:"",E:"",F:"" };
+        userQ7 = []; userQ8 = [];
+        userEndings = { 11:"",12:"",13:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 11";
+        document.querySelectorAll('.explanation-box').forEach(b => b.classList.remove('show'));
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
